@@ -64,8 +64,18 @@ services:
     ports:
       - "6379:6379"
 
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: shop-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
 
 volumes:
   user_postgres_data:
   catalog_postgres_data:
   redis_data:
+  rabbitmq_data:
