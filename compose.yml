@@ -74,6 +74,19 @@ services:
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
 
+  catalog-worker:
+    build:
+      context: ./services/catalog-service
+    container_name: shop-catalog-worker
+    command: celery -A config worker --loglevel=info
+    env_file:
+      - ./services/catalog-service/.env
+    depends_on:
+      - catalog-db
+      - redis
+      - rabbitmq
+
+
 
 volumes:
   user_postgres_data:
