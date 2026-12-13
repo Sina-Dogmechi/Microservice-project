@@ -1,7 +1,7 @@
 services:
   api-gateway:
     image: nginx:alpine
-    container_name: shop_api_gateway
+    container_name: shop-api-gateway
     ports:
       - "8080:80"
     volumes:
@@ -9,6 +9,16 @@ services:
     depends_on:
       - user-service
       - catalog-service
+      - cart-service
+
+  redis:
+    image: redis:7-alpine
+    container_name: shop-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
 
   user-service:
     build:
@@ -56,15 +66,6 @@ services:
     volumes:
       - catalog_postgres_data:/var/lib/postgresql/data
 
-  redis:
-    image: redis:7-alpine
-    container_name: shop-redis
-    command: redis-server --appendonly yes
-    volumes:
-      - redis_data:/data
-    ports:
-      - "6379:6379"
-
   rabbitmq:
     image: rabbitmq:4-management
     container_name: shop-rabbitmq
@@ -86,7 +87,15 @@ services:
       - redis
       - rabbitmq
 
-
+  cart-service:
+    build:
+      context: ./services/cart-service
+    container_name: shop-cart-service
+    command: python manage.py runserver 0.0.0.0:8002
+    ports:
+      - "8002:8002"
+    depends_on:
+      - redis
 
 volumes:
   user_postgres_data:
