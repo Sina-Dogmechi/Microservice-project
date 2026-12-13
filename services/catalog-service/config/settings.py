@@ -17,7 +17,7 @@ SECRET_KEY = 'django-insecure-rx8+6i21a#=(!3i8()k0&3irwbs$i*z(#^&#oln6stom8s4gjk
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["localhost", "127.0.0.1", "catalog-service"]
 
 
 # Application definition
