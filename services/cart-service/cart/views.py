@@ -78,13 +78,12 @@ class CartItemView(APIView):
 
 
 class CartItemDetailView(APIView):
-    def patch(self, request):
+    def patch(self, request, product_id):
         user_id = get_user_id(request)
 
         if not user_id:
             return Response({"detail": "X-User-ID required"}, status=status.HTTP_400_BAD_REQUEST)
 
-        product_id = request.data.get("product_id")
         quantity = request.data.get("quantity")
         try:
             quantity = int(quantity)
