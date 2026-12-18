@@ -55,7 +55,7 @@ class ProductViewSet(viewsets.ModelViewSet):
                     "id": product.id,
                     "name": product.name,
                     "price": str(product.price),
-                    "stock": str(product.stock),
+                    "stock": product.stock,
                 })
 
             transaction.on_commit(publish_product_created)
