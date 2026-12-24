@@ -13,7 +13,7 @@ class CartAPITests(TestCase):
 
         cache.clear()
 
-        self.product = {"id": 1, "name": "sony", "price": 50, "stock": 10, "is_active": True}
+        self.product = {"id":1, "name": "sony", "price": 50, "stock": 10, "is_active":True}
 
     def tearDown(self):
         cache.clear()
@@ -33,17 +33,17 @@ class CartAPITests(TestCase):
         response = self.client.get("/api/cart/", HTTP_X_USER_ID=self.user_id)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data, {"items": []})
+        self.assertEqual(response.data, {"items":[]})
 
     @patch("cart.views.get_product")
     def test_add_valid_product(self, mock_get_product):
         mock_get_product.return_value = self.product
 
-        response = self.client.post("/api/cart/items/", {"product_id": 1, "quantity": 2},
+        response = self.client.post("/api/cart/items/", {"product_id": 1, "quantity":2},
                                     format="json", HTTP_X_USER_ID=self.user_id)
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertEqual(response.data["items"], [{"product_id": 1, "quantity": 2}])
+        self.assertEqual(response.data["items"], [{"product_id":1, "quantity":2}])
         mock_get_product.assert_called_once_with(1)
 
     @patch("cart.views.get_product")
@@ -54,7 +54,7 @@ class CartAPITests(TestCase):
                                     format="json", HTTP_X_USER_ID=self.user_id)
 
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
-        self.assertEqual(response.data["detail"], "Product does not exists.")
+        self.assertEqual(response.data["detail"], "Product does not exist.")
 
     @patch("cart.views.get_product")
     def test_add_inactive_product(self, mock_get_product):
@@ -114,7 +114,7 @@ class CartAPITests(TestCase):
         response = self.client.delete("/api/cart/items/1/", HTTP_X_USER_ID=self.user_id)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(response.data, {"items": []})
+        self.assertEqual(response.data, {"items":[]})
 
     @patch("cart.views.get_product")
     def test_clear_cart(self, mock_get_product):
@@ -132,25 +132,10 @@ class CartAPITests(TestCase):
     def test_catalog_service_unavailable(self, mock_get_product):
         from cart.clients.catalog import CatalogServiceError
 
-        mock_get_product.side_effect = CatalogServiceError("Catalog service is unavailable")
+        mock_get_product.side_effect = CatalogServiceError("Catalog service is unavailable.")
 
         response = self.client.post("/api/cart/items/", {"product_id": 1, "quantity": 2},
                          format="json", HTTP_X_USER_ID=self.user_id)
 
         self.assertEqual(response.status_code, status.HTTP_503_SERVICE_UNAVAILABLE)
-        self.assertEqual(response.data["detail"], "Catalog service is unavailable")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        self.assertEqual(response.data["detail"], "Catalog service is unavailable.")
